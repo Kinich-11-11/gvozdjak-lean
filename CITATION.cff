@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this Lean formalization, please cite this repository at the exact revision."
+title: "Graceful permutations with prescribed endpoints and zero-rotatable equal-legged spiders: Lean formalization"
+type: software
+authors:
+  - family-names: "Nai"
+    given-names: "Yuming"
+license: MIT
+repository-code: "https://github.com/Kinich-11-11/gvozdjak-lean"
+version: "0.1.0"

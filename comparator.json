@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Gvozdjak.endpoint_classification",
+    "Gvozdjak.thesis_endpoint_classification",
+    "SpiderFormal.equal_legged_spider_zero_rotatable",
+    "SpiderFormal.zero_rotatable_spider_attach_leaves"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

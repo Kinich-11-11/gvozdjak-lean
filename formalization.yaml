@@ -1,0 +1,131 @@
+version: "v0.4"
+
+project:
+  name: "Graceful permutations with prescribed endpoints and zero-rotatable equal-legged spiders"
+  description: >-
+    This Lean formalization proves the complete prescribed-endpoint
+    classification for finite graceful permutations, including the singleton
+    case and the equivalence with the one-based endpoint inequalities from
+    Gvozdjak's thesis. It also proves that every spider with a positive number
+    of equal-length positive legs has a graceful labelling assigning zero
+    to an arbitrarily prescribed valid vertex, and that any number of new
+    leaves may be attached at that vertex while retaining a graceful
+    labelling with the vertex labelled zero. The proof uses constructive
+    interval decompositions, alternating rank words, finite base
+    certificates and strong induction, without external mathematical
+    axioms beyond the standard Lean axioms. The statements concern paths
+    and equal-legged spiders, not the general graceful tree conjecture.
+  authors: ["Nai Yuming"]
+  responsible_maintainers: ["Nai Yuming"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C78", "05C85"]
+
+sources:
+  - title: "Graceful permutations with prescribed endpoints and zero-rotatable equal-legged spiders"
+    authors: ["Nai Yuming"]
+    type: "paper"
+    location: "Manuscript dated 26 December 2026"
+    relationship: "formalizes"
+    note: >-
+      The Lean development formalizes the mathematical existence and
+      classification statements of the companion manuscript. Its algorithmic
+      running-time analysis is not formalized.
+    license: "unknown"
+  - title: "On the Oberwolfach Problem for Cycles with Multiple Lengths"
+    authors: ["P. Gvozdjak"]
+    type: "other"
+    location: "Simon Fraser University, Burnaby, 2004"
+    relationship: "background"
+    note: "Source of the prescribed-endpoint conjecture."
+  - title: "On (a,b;n)-graceful labeling of path P_n"
+    authors: ["Z. Zhang", "Q. Zhang", "C. Wang"]
+    type: "paper"
+    location: "Ars Combinatoria 132 (2017), 105-119"
+    relationship: "background"
+  - title: "0-rotatability of classes of rooted symmetric trees. Are rooted symmetric trees 0-rotatable?"
+    authors: ["R. I. Rofa"]
+    id: "arXiv:2312.16235"
+    type: "paper"
+    relationship: "background"
+  - title: "On the 0-rotatability of regular spider trees of leg length 4"
+    authors: ["R. Rofa"]
+    id: "arXiv:2611.29448"
+    type: "paper"
+    relationship: "background"
+related_formalizations: []
+
+status:
+  scope: >-
+    The four compared theorem statements cover endpoint existence and
+    necessity (including size 0 and size 1), the one-based formulation
+    for n >= 2 and positive endpoints, existence of a graceful equal-legged
+    spider labelling with a prescribed vertex labelled zero, and arbitrary
+    finite leaf attachment at that vertex. The graph representations
+    are ordinary finite coordinate descriptions, with explicit vertex and
+    edge bounds, injectivity and surjectivity. Algorithmic running times
+    and equivalence to third-party graph data types are not formalized.
+    The conjecture for arbitrary trees is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI ChatGPT multi-agent coding workflow"
+      tool_setup: "Lean 4 compiler and kernel; automated source construction, iteration, statement audit, and build checks."
+      prompting_notes: "Develop a constructive proof and formalize it in Lean, iterating on actual compilation and proof failures; ensure all target theorem hypotheses remain explicit."
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance made substantive contributions to proof development,
+    manuscript drafting, Lean formalization, verification and porting.
+    A human owner directed the work and authorized attribution and
+    release. Specific model identifiers and aggregate costs are not
+    independently recorded; no complete human mathematical review is claimed.
+
+fidelity:
+  divergences: >-
+    The paths are represented by lists of natural numbers and the
+    spiders by valid elements of explicit coordinate vertex and edge
+    types. The one-based theorem is an equivalent version with positive
+    input endpoints. The leaf extension is expressed as a graceful
+    labelling whose attachment vertex has label zero. No asymptotic
+    cost theorem or result for arbitrary trees is formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI ChatGPT independent review agents"]
+  notes: >-
+    Separate automated reviewers examined the statement and proof
+    development, and the original Lean version was independently
+    rebuilt and kernel-checked. The independent Challenge states
+    the four declarations together with their mathematical definitions.
+    No comprehensive human referee review or Palomar registry
+    verification is claimed.
+
+alignment:
+  namespace: "Gvozdjak; SpiderFormal"
+  statements:
+    - source: "Companion preprint, Theorem 1 (prescribed endpoints)"
+      lean: "Gvozdjak.endpoint_classification"
+      module: "Sufficiency"
+      status: "proved"
+      note: "Includes the singleton case and excludes n = 0."
+    - source: "Equivalent one-based theorem in Gvozdjak's thesis notation"
+      lean: "Gvozdjak.thesis_endpoint_classification"
+      module: "Main"
+      status: "proved"
+    - source: "Companion preprint, equal-legged spider theorem"
+      lean: "SpiderFormal.equal_legged_spider_zero_rotatable"
+      module: "SpiderTheorem"
+      status: "proved"
+    - source: "Companion preprint, leaf-attachment corollary"
+      lean: "SpiderFormal.zero_rotatable_spider_attach_leaves"
+      module: "SpiderLeaves"
+      status: "proved"
+
+acknowledgements: "Lean 4 and OpenAI ChatGPT; see the manuscript bibliography for mathematical sources."

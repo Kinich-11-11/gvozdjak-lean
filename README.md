@@ -47,6 +47,16 @@ lake comparator --config comparator.json --paranoid
 
 See [ProofMap.md](ProofMap.md) for the manuscript-to-code map and [formalization.yaml](formalization.yaml) for detailed provenance, sources, and limitations. The earlier Lean 4.19.0 version was verified with `--trust=0`. This repository ports it to the current module-system toolchain specified here. Formal proof checking is not peer review or a certificate of novelty. The mathematical algorithm's time complexity and equivalence to the original Python program are not formally verified.
 
+## Local verification result
+
+The Lean 4.37.1 port built successfully. An independent clean-copy local
+Comparator run returned `accepted`; all four formal statements matched,
+the axiom check passed, and both the Lean default kernel and NanoDa accepted
+the proof. The container prevented starting Comparator's inner sandbox, so
+the local comparison was a diagnostic without that inner sandbox. No Palomar
+registration or official verification is claimed.
+See [verification/](verification/) for the results.
+
 ## AI provenance
 
 OpenAI ChatGPT and a multi-agent AI workflow were used substantially for editing the supplied mathematics draft, constructing and checking the Lean proofs, and preparing this repository. The human review of the full mathematical proof is not claimed to be complete. Independent human review, citation checking and scrutiny of the formal statements are encouraged.

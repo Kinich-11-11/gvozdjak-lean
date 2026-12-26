@@ -1,0 +1,9 @@
+Gvozdjak.endpoint_classification (n a b : Nat) : Gvozdjak.HasEndpoints n a b ↔ Gvozdjak.Admissible n a b
+Gvozdjak.thesis_endpoint_classification (n A B : Nat) (hn : 2 ≤ n) (hA : 1 ≤ A) (hB : 1 ≤ B) :
+  Gvozdjak.HasEndpoints n (A - 1) (B - 1) ↔ Gvozdjak.ThesisCriterion n A B
+SpiderFormal.equal_legged_spider_zero_rotatable (k t : Nat) (hk : 1 ≤ k) (ht : 1 ≤ t) (v : SpiderFormal.BasicVertex)
+  (hv : SpiderFormal.validBasicVertex k t v) : ∃ f, SpiderFormal.GracefulSpider k t f ∧ f v = 0
+'Gvozdjak.endpoint_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gvozdjak.thesis_endpoint_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderFormal.equal_legged_spider_zero_rotatable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpiderFormal.zero_rotatable_spider_attach_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]

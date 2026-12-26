@@ -1,0 +1,19 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "sandboxed": false,
+  "overall_judgement": "accepted",
+  "checks": {
+    "resolve_dependencies": "success",
+    "export_solution": "success",
+    "export_challenge": "success",
+    "compare_statements": "success",
+    "check_axioms": "success",
+    "build_solution": "success",
+    "build_challenge": "success"
+  },
+  "kernel_reports": {
+    "nanoda": "success",
+    "Lean default": "success"
+  },
+  "limitation": "The normal local Comparator sandbox could not start in this restricted container. The successful clean-copy diagnostic used Comparator without its inner sandbox. Palomar registration and its official independent-kernel verification have not been performed."
+}

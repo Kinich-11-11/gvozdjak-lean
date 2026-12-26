@@ -1,0 +1,15 @@
+name = "GvozdjakLean"
+version = "0.1.0"
+defaultTargets = ["GvozdjakLean", "Challenge", "Solution"]
+
+[[lean_lib]]
+name = "GvozdjakLean"
+roots = ["AssembleA", "AssembleB", "BranchA", "BranchABridge", "BranchB", "Core", "Glue", "Induction", "Main", "Necessity", "Outer", "OuterRank", "PathZero", "Rank", "RankLists", "RankOrdinary", "Seeds", "SpiderArithmetic", "SpiderCenter", "SpiderFormal", "SpiderLeaves", "SpiderOne", "SpiderOrdinary", "SpiderOuter", "SpiderSpec", "SpiderTheorem", "Statement", "Sufficiency"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
